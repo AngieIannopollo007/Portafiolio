@@ -54,9 +54,6 @@ window.addEventListener("scroll", () => {
 const textos = [
 
     "Técnica en Computación",
-    "Desarrolladora Web",
-    "Apasionada por la Inteligencia Artificial",
-    "Futura Científica de Datos"
 
 ];
 
@@ -356,7 +353,7 @@ document.querySelector(".copyright");
 if(copyright){
 
     copyright.innerHTML =
-    `© ${year} Angie Iannopollo · Portfolio Personal`;
+    ` ${year} Angie Iannopollo · Portfolio Personal`;
 
 }
 
