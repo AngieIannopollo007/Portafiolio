@@ -7,21 +7,12 @@
 ==============================*/
 
 window.addEventListener("load", () => {
-
     const preloader = document.getElementById("preloader");
-
+    if (!preloader) return;
     setTimeout(() => {
-
         preloader.style.opacity = "0";
-
-        setTimeout(() => {
-
-            preloader.style.display = "none";
-
-        }, 800);
-
+        setTimeout(() => { preloader.style.display = "none"; }, 800);
     }, 1200);
-
 });
 
 /*==============================
@@ -111,15 +102,14 @@ function escribir() {
 
 }
 
-escribir();
-
+if (typing) escribir();
 /*==============================
         PARTÍCULAS
 ==============================*/
 
 const particles = document.getElementById("particles");
 
-for(let i=0;i<60;i++){
+if (particles) for(let i=0;i<60;i++){
 
     const p = document.createElement("div");
 
@@ -149,13 +139,12 @@ for(let i=0;i<60;i++){
 
 const glow = document.querySelector(".cursor-glow");
 
-document.addEventListener("mousemove",(e)=>{
-
-    glow.style.left = e.clientX + "px";
-
-    glow.style.top = e.clientY + "px";
-
-});
+if (glow) {
+    document.addEventListener("mousemove", (e) => {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+    });
+}
 
 /*==============================
     APARICIÓN DE SECCIONES
@@ -332,14 +321,12 @@ document.querySelectorAll(".btn,.cv-btn,.btn-secundario")
 
 const heroImage = document.querySelector(".hero-img img");
 
-window.addEventListener("scroll",()=>{
-
-    const scroll = window.scrollY;
-
-    heroImage.style.transform =
-    `translateY(${scroll*0.08}px)`;
-
-});
+if (heroImage) {
+    window.addEventListener("scroll", () => {
+        const scroll = window.scrollY;
+        heroImage.style.transform = `translateY(${scroll * 0.08}px)`;
+    });
+}
 
 /*==============================
         AÑO FOOTER
@@ -459,19 +446,15 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor)=>{
         EFECTO FOTO HERO
 ==============================*/
 
-heroImage.addEventListener("mouseenter",()=>{
-
-    heroImage.style.transition=".5s";
-
-    heroImage.style.transform="scale(1.05) rotate(-2deg)";
-
-});
-
-heroImage.addEventListener("mouseleave",()=>{
-
-    heroImage.style.transform="scale(1) rotate(0deg)";
-
-});
+if (heroImage) {
+    heroImage.addEventListener("mouseenter", () => {
+        heroImage.style.transition = ".5s";
+        heroImage.style.transform = "scale(1.05) rotate(-2deg)";
+    });
+    heroImage.addEventListener("mouseleave", () => {
+        heroImage.style.transform = "scale(1) rotate(0deg)";
+    });
+}
 
 /*==============================
         REVELAR BARRAS
@@ -555,3 +538,38 @@ console.log(
 "%cPortfolio de Angie Iannopollo cargado correctamente 🚀",
 "color:#38bdf8;font-size:16px;font-weight:bold;"
 );
+
+/* Menú lateral para celulares */
+const menuToggle = document.querySelector(".menu-toggle");
+const mobileNav = document.querySelector(".nav-links");
+
+function closeMobileMenu() {
+    if (!menuToggle || !mobileNav) return;
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+    mobileNav.setAttribute("aria-hidden", String(window.innerWidth <= 768));
+    mobileNav.classList.remove("open");
+    document.body.classList.remove("menu-open");
+}
+
+if (menuToggle && mobileNav) {
+    if (window.innerWidth <= 768) mobileNav.setAttribute("aria-hidden", "true");
+    menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+        mobileNav.setAttribute("aria-hidden", String(isOpen));
+        mobileNav.classList.toggle("open", !isOpen);
+        document.body.classList.toggle("menu-open", !isOpen);
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMobileMenu));
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMobileMenu();
+    });
+    document.addEventListener("click", (event) => {
+        if (document.body.classList.contains("menu-open") && !mobileNav.contains(event.target) && !menuToggle.contains(event.target)) closeMobileMenu();
+    });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) closeMobileMenu();
+    });
+}
